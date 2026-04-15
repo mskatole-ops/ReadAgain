@@ -1,0 +1,234 @@
+{% extends "layout.html" %}
+{% block title %}About ReadAgain{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+    .about-wrapper {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #f1f5f9;
+        animation: fadeIn 1s ease-in;
+    }
+
+    /* HEADER */
+    .about-hero {
+        text-align: center;
+        padding: 80px 20px 40px;
+    }
+
+    .about-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3.5rem, 10vw, 6rem);
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .about-hero p {
+        font-size: 1.4rem;
+        color: #94a3b8;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* FEATURED IMAGES */
+    .image-showcase {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin: 40px 0 80px;
+    }
+
+    .showcase-img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        transition: transform 0.5s ease;
+    }
+
+    .showcase-img:hover {
+        transform: scale(1.02);
+    }
+
+    /* DESCRIPTIVE CONTENT */
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+        margin-bottom: 80px;
+    }
+
+    .info-card {
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 45px;
+        border-radius: 35px;
+        backdrop-filter: blur(10px);
+        transition: 0.3s ease;
+    }
+
+    .info-card:hover {
+        border-color: #38bdf8;
+        background: rgba(56, 189, 248, 0.05);
+    }
+
+    .info-card h3 {
+        font-size: 1.8rem;
+        color: #38bdf8;
+        margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .info-card p {
+        line-height: 1.8;
+        color: #cbd5e1;
+        font-size: 1.05rem;
+    }
+
+    /* MISSION NARRATIVE */
+    .mission-box {
+        background: linear-gradient(to bottom right, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 1));
+        padding: 60px;
+        border-radius: 40px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 80px;
+    }
+
+    .mission-box h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        margin-bottom: 25px;
+    }
+
+    .mission-box p {
+        font-size: 1.2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        color: #94a3b8;
+        line-height: 2;
+    }
+
+    /* SAFE TRADING GUIDE (At the bottom) */
+    .trading-guide {
+        background: rgba(16, 185, 129, 0.05);
+        border: 1px solid #10b981;
+        border-radius: 40px;
+        padding: 50px;
+        margin-top: 40px;
+        margin-bottom: 60px;
+    }
+
+    .trading-guide h2 {
+        font-family: 'Playfair Display', serif;
+        color: #10b981;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .guide-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+    }
+
+    .step-item b {
+        color: #fff;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+    }
+
+    .step-item p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .image-showcase { grid-template-columns: 1fr; }
+        .showcase-img { height: 300px; }
+        .trading-guide { padding: 30px; }
+    }
+</style>
+
+<div class="about-wrapper">
+    <header class="about-hero">
+        <h1>ReadAgain</h1>
+        <p>A hyper-local community built on the love of stories and the spirit of sustainability.</p>
+    </header>
+
+    <div class="image-showcase">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200" class="showcase-img" alt="Cozy Library">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=800" class="showcase-img" alt="Antique Books">
+    </div>
+
+    <section class="content-grid">
+        <div class="info-card">
+            <h3>User-Friendly</h3>
+            <p>
+                We believe in simplicity. ReadAgain connects you directly with readers in your own neighborhood. By removing shipping logistics and middleman fees, we've created a marketplace where listing a book is as easy as taking a photo, and buying one is as simple as a short walk to meet a neighbor.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Recyclable</h3>
+            <p>
+                The most sustainable book is the one that already exists. Our platform is a circular economy engine—preventing books from gathering dust or ending up in landfills. By trading pre-loved copies, we significantly reduce the demand for new paper production and the carbon footprint of global shipping.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Knowledge</h3>
+            <p>
+                Knowledge should be accessible to everyone, regardless of their budget. ReadAgain facilitates the flow of information through affordable peer-to-peer exchange. Whether it's a textbook for a student or a bestseller for a dreamer, we ensure that wisdom stays affordable and within reach of the community.
+            </p>
+        </div>
+    </section>
+
+    <section class="mission-box">
+        <h2>The Mission</h2>
+        <p>
+            ReadAgain was born out of a desire to see books as shared community treasures rather than disposable items. We are on a journey to transform every neighborhood into a living library.
+            <br><br>
+            When you use ReadAgain, you aren't just saving money or space; you are actively contributing to a <b>greener planet</b> and a <b>smarter community</b>. We invite you to clear your shelves, open your heart, and join us in giving every story a second life.
+        </p>
+        
+        <div style="margin-top: 40px;">
+            <a href="{{ url_for('signup') }}" style="padding: 18px 50px; text-decoration: none; font-size: 1.1rem; border-radius: 12px; background-color: #38bdf8; color: #0f172a; font-weight: 800; display: inline-block;">Get Started Today</a>
+        </div>
+    </section>
+
+    <section class="trading-guide">
+        <h2>Safe Trading Instructions</h2>
+        <div class="guide-steps">
+            <div class="step-item">
+                <b>1. Direct Contact</b>
+                <p>Call or message the seller using the number provided on the listing to agree on a meeting time.</p>
+            </div>
+            <div class="step-item">
+                <b>2. Public Meeting</b>
+                <p>Always meet in a well-lit public area for the exchange. Safety first!</p>
+            </div>
+            <div class="step-item">
+                <b>3. Product Check</b>
+                <p>Thoroughly inspect the book's condition before finalizing. Check for missing pages or damage.</p>
+            </div>
+            <div class="step-item">
+                <b>4. Final Payment</b>
+                <p><b>Pay only after receiving the book.</b> Confirm you are satisfied before transferring any money.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

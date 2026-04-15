@@ -1,0 +1,228 @@
+{% extends "layout.html" %}
+{% block title %}Create Account - ReadAgain{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    .main-content {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .signup-split-container {
+        display: flex;
+        min-height: 90vh;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #0f172a;
+    }
+
+    .signup-visual {
+        flex: 1.2;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(56, 189, 248, 0.2)),
+                    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1600&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        position: relative;
+    }
+
+    .collage-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 500px;
+        transform: rotate(-3deg);
+    }
+
+    .collage-grid img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 24px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        transition: 0.5s ease;
+    }
+
+    .signup-form-area {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: #0f172a;
+    }
+
+    .glass-signup-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 45px;
+        background: rgba(30, 41, 59, 0.5);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 32px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-signup-card h2 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .glass-signup-card .subtitle {
+        color: #94a3b8;
+        text-align: center;
+        margin-bottom: 30px;
+        display: block;
+    }
+
+    .input-group {
+        text-align: left;
+        margin-bottom: 15px;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 14px 18px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        color: white;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+        outline: none;
+        border-color: #38bdf8;
+        background: #0f172a;
+    }
+
+    .signup-submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        color: #0f172a;
+        border: none;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        margin-top: 10px;
+    }
+
+    .signup-submit-btn:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Dynamic Alert Colors */
+    .alert {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        text-align: center;
+        border: 1px solid transparent;
+    }
+    .alert-danger {
+        color: #f87171;
+        background: rgba(248, 113, 113, 0.1);
+        border-color: rgba(248, 113, 113, 0.2);
+    }
+    .alert-success {
+        color: #4ade80;
+        background: rgba(74, 222, 128, 0.1);
+        border-color: rgba(74, 222, 128, 0.2);
+    }
+
+    .login-redirect {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 0.95rem;
+        color: #94a3b8;
+    }
+
+    .login-redirect a {
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+        .signup-visual { display: none; }
+    }
+</style>
+
+<div class="signup-split-container">
+    <div class="signup-visual">
+        <div class="collage-grid">
+            <img src="https://images.unsplash.com/photo-1544640808-32ca72ac7f37?w=400" alt="Literature">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400" alt="Old Books">
+            <img src="https://img.freepik.com/free-vector/hand-drawn-flat-design-stack-books-illustration_23-2149341898.jpg?w=400" alt="Artistic Stack">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400" alt="Classic Collection">
+        </div>
+    </div>
+
+    <div class="signup-form-area">
+        <div class="glass-signup-card">
+            <h2>Join ReadAgain</h2>
+            <span class="subtitle">Start your sustainable reading journey</span>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="signup-submit-btn">Create Account</button>
+            </form>
+
+            <div class="login-redirect">
+                Already a member? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

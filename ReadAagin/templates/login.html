@@ -1,0 +1,194 @@
+{% extends "layout.html" %}
+{% block title %}Login - ReadAgain{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    /* Reset main-content padding for full-bleed look */
+    .main-content {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .login-split-container {
+        display: flex;
+        min-height: 90vh; /* Adjust based on your navbar height */
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #0f172a;
+    }
+
+    /* LEFT SIDE: Immersive Image */
+    .login-visual {
+        flex: 1.2;
+        background: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.5)), 
+                    url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1600&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px;
+        color: white;
+    }
+
+    .visual-text h2 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .visual-text p {
+        font-size: 1.2rem;
+        color: #e2e8f0;
+        max-width: 450px;
+        opacity: 0.9;
+    }
+
+    /* RIGHT SIDE: The Form */
+    .login-form-area {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: #0f172a;
+    }
+
+    .glass-login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 50px;
+        background: rgba(30, 41, 59, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 32px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        text-align: center;
+    }
+
+    .glass-login-card h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .glass-login-card p {
+        color: #94a3b8;
+        margin-bottom: 35px;
+    }
+
+    /* INPUT STYLING */
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        margin-left: 5px;
+        font-weight: 600;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 16px 20px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        color: white;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+        outline: none;
+        border-color: #38bdf8;
+        background: #0f172a;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+        transform: translateY(-2px);
+    }
+
+    /* BUTTON STYLING */
+    .login-submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        color: #0f172a;
+        border: none;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-top: 10px;
+    }
+
+    .login-submit-btn:hover {
+        transform: scale(1.02);
+        filter: brightness(1.1);
+        box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3);
+    }
+
+    .signup-redirect {
+        margin-top: 30px;
+        font-size: 0.95rem;
+        color: #94a3b8;
+    }
+
+    .signup-redirect a {
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .login-visual { display: none; }
+        .login-split-container { min-height: 80vh; }
+    }
+</style>
+
+<div class="login-split-container">
+    <div class="login-visual">
+        <div class="visual-text">
+            <h2>Your next story <br>is waiting.</h2>
+            <p>Log in to access your local marketplace and find pre-loved treasures in your neighborhood.</p>
+        </div>
+    </div>
+
+    <div class="login-form-area">
+        <div class="glass-login-card">
+            <h3>Welcome Back</h3>
+            <p>Please enter your details</p>
+            
+            <form method="POST">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="name@example.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="login-submit-btn">Log In</button>
+            </form>
+
+            <div class="signup-redirect">
+                New to ReadAgain? <a href="/signup">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

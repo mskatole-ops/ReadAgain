@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ReadAgain{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .navbar { background: #1e293b; border-bottom: 1px solid #334155; padding: 1rem; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .nav-links a { text-decoration: none; color: #94a3b8; margin-left: 1.5rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: #38bdf8; }
+        .main-content { max-width: 1200px; margin: 40px auto; padding: 0 20px; min-height: 80vh; }
+        .flash { padding: 15px; margin-bottom: 20px; border-radius: 8px; text-align: center; }
+        .success { background: #059669; } .danger { background: #dc2626; } .warning { background: #d97706; }
+        .signup-btn { background: #38bdf8; color: #0f172a !important; padding: 0.5rem 1rem; border-radius: 6px; }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('home') }}" class="logo">📚 ReadAgain</a>
+        <div class="nav-links">
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('buy') }}">Buy</a>
+            <a href="{{ url_for('sell') }}">Sell</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('logout') }}" style="color:#f87171">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="signup-btn">Signup</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+<div class="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for cat, msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block title %}Available Books - ReadAgain{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    :root { --accent: #38bdf8; --price-tag: #10b981; --card-bg: rgba(30, 41, 59, 0.4); }
+    .buy-page-wrapper { font-family: 'Plus Jakarta Sans', sans-serif; padding-bottom: 100px; }
+    .market-title-area { text-align: center; padding: 60px 0 40px; }
+    .market-title-area h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: #fff; margin: 0; }
+    .marketplace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+    
+    /* Premium Book Card */
+    .book-card { 
+        background: var(--card-bg); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); 
+        border-radius: 25px; padding: 15px; display: flex; flex-direction: column; position: relative; 
+    }
+    .img-container { position: relative; width: 100%; height: 350px; border-radius: 15px; overflow: hidden; }
+    .book-image { width: 100%; height: 100%; object-fit: cover; }
+    .floating-price { position: absolute; bottom: 12px; right: 12px; background: var(--price-tag); color: white; padding: 6px 14px; border-radius: 50px; font-weight: 800; }
+    
+    /* OWNER CONTROLS */
+    .owner-badge { position: absolute; top: 12px; left: 12px; background: var(--accent); color: #000; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; z-index: 5; }
+    .owner-actions { display: flex; gap: 8px; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+    .edit-btn { flex: 1; padding: 10px; background: #334155; color: #fff; text-decoration: none; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 700; }
+    .delete-btn { flex: 1; padding: 10px; background: #ef4444; color: #fff; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+    .book-details { padding: 15px 5px; }
+    .book-details h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin: 0; }
+    .author { color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; display: block; }
+    .contact-link { width: 100%; padding: 15px; background: var(--accent); color: #0f172a !important; text-align: center; text-decoration: none; border-radius: 12px; font-weight: 800; display: block; margin-top: 10px; box-sizing: border-box;}
+</style>
+
+<div class="buy-page-wrapper">
+    <div class="market-title-area">
+        <h1>Available Books</h1>
+    </div>
+
+    <div class="marketplace-grid">
+        {% for book in books %}
+        <div class="book-card">
+            {% if session.get('user_id') == book.user_id %}
+            <div class="owner-badge">YOUR LISTING</div>
+            {% endif %}
+
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='uploads/' + book.image) }}" class="book-image" alt="{{ book.title }}">
+                <div class="floating-price">₹{{ book.price }}</div>
+            </div>
+            
+            <div class="book-details">
+                <h3>{{ book.title }}</h3>
+                <span class="author">by {{ book.author }}</span>
+                <p style="color: #94a3b8; font-size: 0.8rem;">📍 {{ book.location }} • {{ book.contact }}</p>
+                
+                {% if session.get('user_id') == book.user_id %}
+                    <div class="owner-actions">
+                        <a href="{{ url_for('edit_book', book_id=book.id) }}" class="edit-btn">Edit</a>
+                        <form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST" style="flex: 1;">
+                            <button type="submit" class="delete-btn" onclick="return confirm('Delete this listing?')">Delete</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <a href="tel:{{ book.contact }}" class="contact-link">Contact Seller</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
